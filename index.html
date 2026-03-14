@@ -1,0 +1,836 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>L'Arche de Vie — Orphelinat au Burkina Faso</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=Lato:wght@300;400;700&display=swap" rel="stylesheet"/>
+  <style>
+    :root {
+      --terracotta: #C0522B;
+      --gold: #D4962A;
+      --sand: #F2E0C5;
+      --cream: #FBF5EC;
+      --deep: #1A1208;
+      --brown: #5C3010;
+      --green: #3A6B35;
+      --light-green: #6AAB63;
+      --text: #2E1A08;
+      --muted: #8A6A4E;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Lato', sans-serif;
+      background: var(--cream);
+      color: var(--text);
+      overflow-x: hidden;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 1.2rem 5%;
+      background: rgba(26, 18, 8, 0.92);
+      backdrop-filter: blur(8px);
+      border-bottom: 2px solid var(--gold);
+    }
+
+    .nav-logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.4rem; font-weight: 700;
+      color: var(--sand);
+      letter-spacing: 0.02em;
+    }
+    .nav-logo span { color: var(--gold); }
+
+    .nav-links { display: flex; gap: 2rem; list-style: none; }
+    .nav-links a {
+      color: var(--sand); text-decoration: none;
+      font-size: 0.88rem; letter-spacing: 0.08em; text-transform: uppercase;
+      transition: color .25s;
+    }
+    .nav-links a:hover { color: var(--gold); }
+
+    .nav-cta {
+      background: var(--terracotta); color: #fff !important;
+      padding: .55rem 1.3rem; border-radius: 3px;
+      font-weight: 700 !important; transition: background .25s !important;
+    }
+    .nav-cta:hover { background: var(--gold) !important; color: var(--deep) !important; }
+
+    /* ── HERO ── */
+    #hero {
+      min-height: 100vh;
+      background:
+        linear-gradient(160deg, rgba(26,18,8,.72) 0%, rgba(90,35,10,.55) 60%, rgba(212,150,42,.25) 100%),
+        url('https://images.unsplash.com/photo-1578662996442-48f60103fc96?w=1600&q=80') center/cover no-repeat;
+      display: flex; align-items: center;
+      padding: 0 8%;
+    }
+
+    .hero-content {
+      max-width: 680px;
+      animation: fadeUp .9s ease both;
+    }
+
+    .hero-tag {
+      display: inline-block;
+      background: var(--gold); color: var(--deep);
+      font-size: .75rem; font-weight: 700; letter-spacing: .14em;
+      text-transform: uppercase; padding: .35rem .9rem;
+      border-radius: 2px; margin-bottom: 1.5rem;
+    }
+
+    .hero-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(3rem, 6vw, 5.5rem);
+      line-height: 1.08; color: #fff;
+      margin-bottom: 1.4rem;
+      text-shadow: 0 3px 18px rgba(0,0,0,.4);
+    }
+    .hero-title em { color: var(--gold); font-style: italic; }
+
+    .hero-sub {
+      font-size: 1.15rem; color: rgba(255,255,255,.85);
+      line-height: 1.75; max-width: 520px; margin-bottom: 2.5rem;
+    }
+
+    .hero-btns { display: flex; gap: 1rem; flex-wrap: wrap; }
+
+    .btn-primary {
+      background: var(--terracotta); color: #fff;
+      padding: .85rem 2rem; border-radius: 4px;
+      font-size: .95rem; font-weight: 700; letter-spacing: .05em;
+      text-decoration: none; transition: transform .2s, background .25s;
+      border: 2px solid var(--terracotta);
+    }
+    .btn-primary:hover { background: var(--gold); border-color: var(--gold); color: var(--deep); transform: translateY(-2px); }
+
+    .btn-outline {
+      border: 2px solid rgba(255,255,255,.6); color: #fff;
+      padding: .85rem 2rem; border-radius: 4px;
+      font-size: .95rem; font-weight: 400; letter-spacing: .05em;
+      text-decoration: none; transition: border-color .25s, background .25s;
+    }
+    .btn-outline:hover { border-color: #fff; background: rgba(255,255,255,.1); }
+
+    .hero-scroll {
+      position: absolute; bottom: 2.5rem; left: 50%;
+      transform: translateX(-50%);
+      display: flex; flex-direction: column; align-items: center; gap: .5rem;
+      color: rgba(255,255,255,.5); font-size: .75rem; letter-spacing: .12em;
+      text-transform: uppercase; animation: bounce 2s infinite;
+    }
+    .hero-scroll::after {
+      content: ''; display: block; width: 1px; height: 40px;
+      background: linear-gradient(to bottom, rgba(255,255,255,.5), transparent);
+    }
+
+    /* ── STATS BAND ── */
+    .stats-band {
+      background: var(--deep);
+      padding: 2.5rem 8%;
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem;
+      border-bottom: 3px solid var(--gold);
+    }
+
+    .stat-item { text-align: center; padding: 1rem; }
+    .stat-number {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.8rem; font-weight: 900; color: var(--gold);
+      line-height: 1;
+    }
+    .stat-label {
+      font-size: .8rem; color: var(--sand); letter-spacing: .1em;
+      text-transform: uppercase; margin-top: .4rem;
+    }
+
+    /* ── SECTION BASE ── */
+    section { padding: 7rem 8%; }
+
+    .section-tag {
+      font-size: .78rem; font-weight: 700; letter-spacing: .16em;
+      text-transform: uppercase; color: var(--terracotta);
+      margin-bottom: .8rem;
+    }
+
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2rem, 3.5vw, 3rem);
+      line-height: 1.2; color: var(--deep);
+      margin-bottom: 1.5rem;
+    }
+
+    .section-body {
+      font-size: 1.05rem; color: var(--muted);
+      line-height: 1.85; max-width: 620px;
+    }
+
+    /* ── MISSION ── */
+    #mission {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 6rem; align-items: center;
+    }
+
+    .mission-image-wrap {
+      position: relative;
+    }
+    .mission-image-wrap img {
+      width: 100%; border-radius: 6px;
+      box-shadow: 0 20px 60px rgba(0,0,0,.18);
+      display: block;
+    }
+    .mission-badge {
+      position: absolute; bottom: -1.5rem; right: -1.5rem;
+      background: var(--terracotta);
+      color: #fff; padding: 1.5rem 2rem; border-radius: 4px;
+      font-family: 'Playfair Display', serif;
+      font-size: 1.1rem; line-height: 1.4; max-width: 200px;
+      box-shadow: 0 10px 30px rgba(192,82,43,.35);
+    }
+    .mission-badge strong { display: block; font-size: 1.8rem; }
+
+    .mission-values {
+      margin-top: 2.5rem;
+      display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;
+    }
+
+    .value-card {
+      background: #fff; border-radius: 6px; padding: 1.3rem;
+      border-left: 4px solid var(--gold);
+      box-shadow: 0 4px 16px rgba(0,0,0,.06);
+      transition: transform .2s;
+    }
+    .value-card:hover { transform: translateY(-3px); }
+    .value-card h4 { font-size: .9rem; font-weight: 700; color: var(--deep); margin-bottom: .4rem; }
+    .value-card p { font-size: .85rem; color: var(--muted); line-height: 1.6; }
+
+    /* ── GALLERY ── */
+    #galerie { background: var(--deep); }
+    #galerie .section-title { color: var(--sand); }
+    #galerie .section-tag { color: var(--gold); }
+    #galerie .section-body { color: rgba(242,224,197,.7); }
+
+    .gallery-grid {
+      margin-top: 3rem;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      grid-template-rows: 260px 260px;
+      gap: 1rem;
+    }
+
+    .gallery-item {
+      border-radius: 5px; overflow: hidden; position: relative; cursor: pointer;
+    }
+    .gallery-item:nth-child(1) { grid-column: span 2; }
+    .gallery-item:nth-child(4) { grid-column: span 2; }
+
+    .gallery-item img {
+      width: 100%; height: 100%; object-fit: cover;
+      transition: transform .5s ease;
+    }
+    .gallery-item:hover img { transform: scale(1.07); }
+
+    .gallery-overlay {
+      position: absolute; inset: 0;
+      background: linear-gradient(to top, rgba(26,18,8,.8) 0%, transparent 60%);
+      opacity: 0; transition: opacity .35s;
+      display: flex; align-items: flex-end; padding: 1.2rem;
+    }
+    .gallery-item:hover .gallery-overlay { opacity: 1; }
+    .gallery-overlay span {
+      color: #fff; font-size: .85rem; letter-spacing: .06em;
+    }
+
+    /* ── PARTENAIRES / JOIN ── */
+    #rejoindre {
+      background: var(--sand);
+      display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; align-items: start;
+    }
+
+    .partnership-types { margin-top: 2rem; display: flex; flex-direction: column; gap: 1rem; }
+
+    .partner-item {
+      display: flex; gap: 1.2rem; align-items: flex-start;
+      background: #fff; padding: 1.4rem; border-radius: 6px;
+      box-shadow: 0 3px 14px rgba(0,0,0,.07);
+      transition: transform .2s, box-shadow .2s;
+    }
+    .partner-item:hover { transform: translateX(4px); box-shadow: 0 6px 24px rgba(0,0,0,.12); }
+
+    .partner-icon {
+      width: 46px; height: 46px; flex-shrink: 0;
+      background: var(--terracotta); border-radius: 8px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.4rem;
+    }
+
+    .partner-text h4 { font-size: .95rem; font-weight: 700; color: var(--deep); margin-bottom: .3rem; }
+    .partner-text p { font-size: .85rem; color: var(--muted); line-height: 1.6; }
+
+    /* ── DON ── */
+    #don {
+      background: linear-gradient(135deg, var(--terracotta) 0%, var(--brown) 100%);
+      text-align: center; position: relative; overflow: hidden;
+    }
+    #don::before {
+      content: ''; position: absolute; inset: 0;
+      background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.04'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+    }
+
+    #don .section-tag { color: rgba(255,255,255,.7); }
+    #don .section-title { color: #fff; max-width: 700px; margin: 0 auto 1rem; }
+    #don .section-body { color: rgba(255,255,255,.8); max-width: 560px; margin: 0 auto 2.5rem; }
+
+    .don-amounts {
+      display: flex; justify-content: center; gap: 1rem; flex-wrap: wrap;
+      margin-bottom: 2rem;
+    }
+
+    .don-amount {
+      background: rgba(255,255,255,.12); border: 2px solid rgba(255,255,255,.3);
+      color: #fff; padding: .75rem 1.8rem; border-radius: 40px;
+      font-size: 1rem; font-weight: 700; cursor: pointer;
+      transition: background .25s, border-color .25s, transform .2s;
+    }
+    .don-amount:hover, .don-amount.active {
+      background: var(--gold); border-color: var(--gold); color: var(--deep);
+      transform: scale(1.05);
+    }
+
+    .don-form {
+      max-width: 500px; margin: 0 auto;
+      display: flex; flex-direction: column; gap: 1rem;
+    }
+
+    .don-form input {
+      padding: 1rem 1.4rem; border-radius: 4px; border: 2px solid rgba(255,255,255,.3);
+      background: rgba(255,255,255,.1); color: #fff; font-size: 1rem;
+      font-family: 'Lato', sans-serif; outline: none;
+      transition: border-color .25s;
+    }
+    .don-form input::placeholder { color: rgba(255,255,255,.5); }
+    .don-form input:focus { border-color: var(--gold); }
+
+    .don-submit {
+      background: var(--gold); color: var(--deep);
+      padding: 1.1rem 2rem; border: none; border-radius: 4px;
+      font-size: 1rem; font-weight: 700; letter-spacing: .06em;
+      text-transform: uppercase; cursor: pointer;
+      transition: transform .2s, box-shadow .2s;
+      font-family: 'Lato', sans-serif;
+    }
+    .don-submit:hover { transform: translateY(-3px); box-shadow: 0 10px 30px rgba(0,0,0,.25); }
+
+    .don-notice {
+      margin-top: 1.2rem; font-size: .8rem; color: rgba(255,255,255,.5);
+    }
+
+    /* ── CONTACT ── */
+    #contact {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; align-items: start;
+    }
+
+    .contact-info { padding-top: 1rem; }
+    .contact-detail {
+      display: flex; gap: 1rem; align-items: flex-start;
+      margin-bottom: 1.8rem;
+    }
+    .contact-detail-icon {
+      width: 42px; height: 42px; flex-shrink: 0;
+      background: var(--sand); border-radius: 8px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.2rem; border: 1px solid rgba(0,0,0,.08);
+    }
+    .contact-detail-text strong { display: block; font-size: .85rem; color: var(--terracotta); margin-bottom: .2rem; letter-spacing: .06em; text-transform: uppercase; }
+    .contact-detail-text span { font-size: .95rem; color: var(--muted); line-height: 1.6; }
+
+    .contact-form { display: flex; flex-direction: column; gap: 1.2rem; }
+
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+
+    .form-group { display: flex; flex-direction: column; gap: .5rem; }
+    .form-group label { font-size: .82rem; font-weight: 700; color: var(--deep); letter-spacing: .06em; text-transform: uppercase; }
+
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      padding: .9rem 1.1rem; border-radius: 4px;
+      border: 2px solid rgba(0,0,0,.1); background: #fff;
+      font-size: .95rem; font-family: 'Lato', sans-serif; color: var(--text);
+      outline: none; transition: border-color .25s;
+    }
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus { border-color: var(--terracotta); }
+
+    .form-group textarea { resize: vertical; min-height: 130px; }
+
+    .form-submit {
+      background: var(--terracotta); color: #fff;
+      padding: 1rem 2rem; border: none; border-radius: 4px;
+      font-size: .95rem; font-weight: 700; letter-spacing: .06em;
+      text-transform: uppercase; cursor: pointer;
+      transition: background .25s, transform .2s;
+      font-family: 'Lato', sans-serif; align-self: flex-start;
+    }
+    .form-submit:hover { background: var(--brown); transform: translateY(-2px); }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--deep);
+      padding: 4rem 8% 2rem;
+      border-top: 3px solid var(--terracotta);
+    }
+
+    .footer-top {
+      display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 3rem;
+      padding-bottom: 3rem; border-bottom: 1px solid rgba(255,255,255,.08);
+      margin-bottom: 2rem;
+    }
+
+    .footer-brand p {
+      font-size: .9rem; color: rgba(242,224,197,.55); line-height: 1.75; margin-top: .8rem; max-width: 280px;
+    }
+
+    .footer-col h5 {
+      font-size: .78rem; font-weight: 700; letter-spacing: .14em;
+      text-transform: uppercase; color: var(--gold); margin-bottom: 1rem;
+    }
+    .footer-col ul { list-style: none; }
+    .footer-col ul li { margin-bottom: .6rem; }
+    .footer-col ul li a { color: rgba(242,224,197,.55); text-decoration: none; font-size: .9rem; transition: color .2s; }
+    .footer-col ul li a:hover { color: var(--gold); }
+
+    .footer-bottom {
+      display: flex; justify-content: space-between; align-items: center;
+      font-size: .82rem; color: rgba(242,224,197,.35);
+    }
+    .footer-bottom a { color: var(--gold); text-decoration: none; }
+
+    /* ── ANIMATIONS ── */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes bounce {
+      0%, 100% { transform: translateX(-50%) translateY(0); }
+      50% { transform: translateX(-50%) translateY(-8px); }
+    }
+
+    .reveal {
+      opacity: 0; transform: translateY(28px);
+      transition: opacity .7s ease, transform .7s ease;
+    }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 900px) {
+      nav { padding: 1rem 5%; }
+      .nav-links { display: none; }
+      .stats-band { grid-template-columns: repeat(2, 1fr); }
+      #mission, #rejoindre, #contact { grid-template-columns: 1fr; gap: 2.5rem; }
+      .mission-badge { right: 0; }
+      .gallery-grid { grid-template-columns: 1fr 1fr; grid-template-rows: auto; }
+      .gallery-item:nth-child(1),
+      .gallery-item:nth-child(4) { grid-column: span 1; }
+      .footer-top { grid-template-columns: 1fr 1fr; }
+      .form-row { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 600px) {
+      section { padding: 4rem 5%; }
+      .stats-band { grid-template-columns: repeat(2, 1fr); padding: 2rem 5%; }
+      .gallery-grid { grid-template-columns: 1fr; }
+      .footer-top { grid-template-columns: 1fr; gap: 2rem; }
+      .hero-btns { flex-direction: column; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">L'<span>Arche</span> de Vie</div>
+  <ul class="nav-links">
+    <li><a href="#mission">Notre mission</a></li>
+    <li><a href="#galerie">Galerie</a></li>
+    <li><a href="#rejoindre">Partenaires</a></li>
+    <li><a href="#contact">Contact</a></li>
+    <li><a href="#don" class="nav-cta">Faire un don</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section id="hero" style="position:relative;">
+  <div class="hero-content">
+    <span class="hero-tag">🇧🇫 Ouagadougou, Burkina Faso</span>
+    <h1 class="hero-title">Ensemble,<br/>donnons un <em>avenir</em><br/>à chaque enfant</h1>
+    <p class="hero-sub">
+      L'Arche de Vie accueille, protège et éduque les enfants orphelins et vulnérables
+      du Burkina Faso. Rejoignez notre réseau de partenaires et bâtissons ensemble
+      un futur digne pour chacun d'eux.
+    </p>
+    <div class="hero-btns">
+      <a href="#rejoindre" class="btn-primary">Devenir partenaire</a>
+      <a href="#mission" class="btn-outline">Découvrir notre mission</a>
+    </div>
+  </div>
+  <div class="hero-scroll">Défiler</div>
+</section>
+
+<!-- STATS BAND -->
+<div class="stats-band">
+  <div class="stat-item reveal">
+    <div class="stat-number">120+</div>
+    <div class="stat-label">Enfants accueillis</div>
+  </div>
+  <div class="stat-item reveal">
+    <div class="stat-number">18</div>
+    <div class="stat-label">Années d'action</div>
+  </div>
+  <div class="stat-item reveal">
+    <div class="stat-number">35</div>
+    <div class="stat-label">Éducateurs & staff</div>
+  </div>
+  <div class="stat-item reveal">
+    <div class="stat-number">14</div>
+    <div class="stat-label">Partenaires ONG</div>
+  </div>
+</div>
+
+<!-- MISSION -->
+<section id="mission">
+  <div class="mission-image-wrap reveal">
+    <img
+      src="img/1.jpg"
+      alt="Enfants à l'Arche de Vie"
+    />
+  </div>
+
+  <div class="reveal">
+    <p class="section-tag">Notre mission</p>
+    <h2 class="section-title">Un foyer sûr,<br/>une éducation de qualité,<br/>un avenir possible</h2>
+    <p class="section-body">
+      Fondée en 2006, L'Arche de Vie offre aux enfants orphelins et abandonnés du Burkina Faso
+      bien plus qu'un toit : une famille, une scolarité complète, des soins médicaux et un
+      accompagnement vers l'autonomie. Chaque enfant est unique ; nous construisons avec lui
+      son propre chemin.
+    </p>
+
+    <div class="mission-values">
+      <div class="value-card">
+        <h4>🏠 Hébergement</h4>
+        <p>Un foyer chaleureux, sûr et structuré pour chaque enfant accueilli.</p>
+      </div>
+      <div class="value-card">
+        <h4>📚 Éducation</h4>
+        <p>Scolarisation, soutien scolaire et formation professionnelle.</p>
+      </div>
+      <div class="value-card">
+        <h4>🩺 Santé</h4>
+        <p>Suivi médical régulier, nutrition équilibrée et bien-être global.</p>
+      </div>
+      <div class="value-card">
+        <h4>🌱 Autonomie</h4>
+        <p>Programme de réinsertion et d'accompagnement vers l'âge adulte.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- GALERIE -->
+<section id="galerie">
+  <div class="reveal">
+    <p class="section-tag">Galerie</p>
+    <h2 class="section-title">La vie à l'Arche de Vie</h2>
+    <p class="section-body">Des moments de joie, d'apprentissage et de fraternité au quotidien.</p>
+  </div>
+
+  <div class="gallery-grid reveal">
+    <div class="gallery-item">
+      <img src="img/2.jpg" alt="Enfants en classe"/>
+      <div class="gallery-overlay"><span>Cours du matin</span></div>
+    </div>
+    <div class="gallery-item">
+      <img src="img/3.jpg" alt="Repas communautaire"/>
+      <div class="gallery-overlay"><span>Repas communautaire</span></div>
+    </div>
+    <div class="gallery-item">
+      <img src="img/4.jpg" alt="Jeux et sport"/>
+      <div class="gallery-overlay"><span>Jeux & sport</span></div>
+    </div>
+    <div class="gallery-item">
+      <img src="img/5.jpg" alt="Atelier artisanal"/>
+      <div class="gallery-overlay"><span>Atelier artisanal</span></div>
+    </div>
+    <div class="gallery-item">
+      <img src="img/6.jpg" alt="Bibliothèque"/>
+      <div class="gallery-overlay"><span>Bibliothèque</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- REJOINDRE / PARTENAIRES -->
+<section id="rejoindre">
+  <div class="reveal">
+    <p class="section-tag">Rejoindre l'Arche</p>
+    <h2 class="section-title">Vous êtes ONG,<br/>association ou bailleur ?</h2>
+    <p class="section-body">
+      Nous cherchons activement des partenaires engagés pour amplifier notre impact.
+      Plusieurs modalités de collaboration sont possibles, adaptées à vos capacités et à votre mission.
+    </p>
+    <div class="partnership-types">
+      <div class="partner-item">
+        <div class="partner-icon">🤝</div>
+        <div class="partner-text">
+          <h4>Partenariat institutionnel</h4>
+          <p>Convention de collaboration avec échange d'expertise, formation de notre équipe ou co-financement de projets.</p>
+        </div>
+      </div>
+      <div class="partner-item">
+        <div class="partner-icon">💰</div>
+        <div class="partner-text">
+          <h4>Financement de projets</h4>
+          <p>Appui financier ciblé : construction, matériel scolaire, soins médicaux, programme de réinsertion.</p>
+        </div>
+      </div>
+      <div class="partner-item">
+        <div class="partner-icon">👩‍⚕️</div>
+        <div class="partner-text">
+          <h4>Volontariat & expertise</h4>
+          <p>Médecins, enseignants, psychologues, formateurs — votre compétence change des vies.</p>
+        </div>
+      </div>
+      <div class="partner-item">
+        <div class="partner-icon">📦</div>
+        <div class="partner-text">
+          <h4>Dons en nature</h4>
+          <p>Médicaments, matériel scolaire, équipements informatiques, vivres ou vêtements.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="reveal" style="padding-top:1rem;">
+    <p class="section-tag">Rapport d'activité</p>
+    <h2 class="section-title">Transparence &<br/>redevabilité</h2>
+    <p class="section-body" style="margin-bottom:1.5rem;">
+      Nous publions chaque année un rapport détaillé de nos activités, nos comptes
+      et les témoignages des bénéficiaires. La confiance de nos partenaires est notre priorité.
+    </p>
+    <a href="#contact" class="btn-primary" style="display:inline-block;">Demander notre rapport 2024</a>
+
+    <div style="margin-top:3rem; background:#fff; border-radius:8px; padding:2rem; box-shadow:0 4px 20px rgba(0,0,0,.08);">
+      <p class="section-tag" style="margin-bottom:.6rem;">Nos partenaires actuels</p>
+      <div style="display:flex; flex-wrap:wrap; gap:.8rem; margin-top:1rem;">
+        <span style="background:var(--sand);padding:.5rem 1rem;border-radius:4px;font-size:.85rem;font-weight:700;color:var(--brown);">UNICEF</span>
+        <span style="background:var(--sand);padding:.5rem 1rem;border-radius:4px;font-size:.85rem;font-weight:700;color:var(--brown);">USAID</span>
+        <span style="background:var(--sand);padding:.5rem 1rem;border-radius:4px;font-size:.85rem;font-weight:700;color:var(--brown);">Caritas BF</span>
+        <span style="background:var(--sand);padding:.5rem 1rem;border-radius:4px;font-size:.85rem;font-weight:700;color:var(--brown);">SOS Villages</span>
+        <span style="background:var(--sand);padding:.5rem 1rem;border-radius:4px;font-size:.85rem;font-weight:700;color:var(--brown);">Enfants du Monde</span>
+        <span style="background:var(--sand);padding:.5rem 1rem;border-radius:4px;font-size:.85rem;font-weight:700;color:var(--brown);">Plan International</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- DON -->
+<section id="don">
+  <div class="reveal" style="position:relative;z-index:1;">
+    <p class="section-tag">Faire un don</p>
+    <h2 class="section-title">Votre générosité<br/>transforme des vies</h2>
+    <p class="section-body">
+      Chaque euro compte. 20€ couvre les fournitures scolaires d'un enfant pour un mois.
+      50€ assure son alimentation. 100€ finance une consultation médicale complète.
+    </p>
+
+    <div class="don-amounts">
+      <button class="don-amount" onclick="selectAmount(this, '10')">10 €</button>
+      <button class="don-amount active" onclick="selectAmount(this, '25')">25 €</button>
+      <button class="don-amount" onclick="selectAmount(this, '50')">50 €</button>
+      <button class="don-amount" onclick="selectAmount(this, '100')">100 €</button>
+      <button class="don-amount" onclick="selectAmount(this, '')">Autre</button>
+    </div>
+
+    <div class="don-form">
+      <input type="text" id="don-name" placeholder="Votre nom complet" autocomplete="name"/>
+      <input type="email" placeholder="Votre adresse email" autocomplete="email"/>
+      <input type="number" id="don-amount-input" placeholder="Montant en euros (€)" value="25" min="1"/>
+      <button class="don-submit" onclick="submitDon()">❤️ &nbsp;Valider mon don</button>
+    </div>
+    <p class="don-notice">🔒 Paiement sécurisé · Reçu fiscal disponible · Annulable à tout moment</p>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="reveal">
+    <p class="section-tag">Nous contacter</p>
+    <h2 class="section-title">Parlons de<br/>votre projet ensemble</h2>
+    <p class="section-body" style="margin-bottom:2.5rem;">
+      Que vous soyez ONG, bailleur ou bénévole individuel, notre équipe vous répondra
+      dans les 48 heures pour construire ensemble un partenariat concret et durable.
+    </p>
+
+    <div class="contact-info">
+      <div class="contact-detail">
+        <div class="contact-detail-icon">📍</div>
+        <div class="contact-detail-text">
+          <strong>Adresse</strong>
+          <span>Secteur 22, Rue des Acacias<br/>Ouagadougou, Burkina Faso</span>
+        </div>
+      </div>
+      <div class="contact-detail">
+        <div class="contact-detail-icon">📞</div>
+        <div class="contact-detail-text">
+          <strong>Téléphone</strong>
+          <span>+226 25 XX XX XX<br/>+226 70 XX XX XX</span>
+        </div>
+      </div>
+      <div class="contact-detail">
+        <div class="contact-detail-icon">✉️</div>
+        <div class="contact-detail-text">
+          <strong>Email</strong>
+          <span>contact@archedevie-bf.org<br/>partenariats@archedevie-bf.org</span>
+        </div>
+      </div>
+      <div class="contact-detail">
+        <div class="contact-detail-icon">🕐</div>
+        <div class="contact-detail-text">
+          <strong>Disponibilité</strong>
+          <span>Lun – Ven : 8h00 – 17h00<br/>Heure locale Ouagadougou (UTC+0)</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="reveal">
+    <form class="contact-form" onsubmit="submitContact(event)">
+      <div class="form-row">
+        <div class="form-group">
+          <label>Prénom</label>
+          <input type="text" placeholder="Marie" required/>
+        </div>
+        <div class="form-group">
+          <label>Nom</label>
+          <input type="text" placeholder="Dupont" required/>
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Organisation / ONG</label>
+        <input type="text" placeholder="Nom de votre organisation"/>
+      </div>
+      <div class="form-group">
+        <label>Email professionnel</label>
+        <input type="email" placeholder="marie.dupont@ong.org" required/>
+      </div>
+      <div class="form-group">
+        <label>Type de partenariat envisagé</label>
+        <select>
+          <option value="">— Sélectionnez —</option>
+          <option>Financement de projet</option>
+          <option>Partenariat institutionnel</option>
+          <option>Volontariat / expertise</option>
+          <option>Dons en nature</option>
+          <option>Autre</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Votre message</label>
+        <textarea placeholder="Décrivez brièvement votre intérêt ou votre projet…"></textarea>
+      </div>
+      <button type="submit" class="form-submit">Envoyer le message →</button>
+    </form>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-top">
+    <div class="footer-brand">
+      <div class="nav-logo" style="font-size:1.6rem;">L'<span>Arche</span> de Vie</div>
+      <p>Orphelinat engagé pour l'enfance vulnérable au Burkina Faso depuis 2006. Chaque enfant mérite amour, sécurité et avenir.</p>
+    </div>
+    <div class="footer-col">
+      <h5>Navigation</h5>
+      <ul>
+        <li><a href="#mission">Notre mission</a></li>
+        <li><a href="#galerie">Galerie</a></li>
+        <li><a href="#rejoindre">Partenaires</a></li>
+        <li><a href="#don">Faire un don</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h5>Ressources</h5>
+      <ul>
+        <li><a href="#">Rapport annuel 2024</a></li>
+        <li><a href="#">Statuts légaux</a></li>
+        <li><a href="#">Notre équipe</a></li>
+        <li><a href="#">Actualités</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h5>Réseaux sociaux</h5>
+      <ul>
+        <li><a href="#">Facebook</a></li>
+        <li><a href="#">Instagram</a></li>
+        <li><a href="#">LinkedIn</a></li>
+        <li><a href="#">YouTube</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2025 L'Arche de Vie — Burkina Faso. Tous droits réservés.</span>
+    <span><a href="#">Politique de confidentialité</a> · <a href="#">Mentions légales</a></span>
+  </div>
+</footer>
+
+<script>
+  // Scroll reveal
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach((e, i) => {
+      if (e.isIntersecting) {
+        setTimeout(() => e.target.classList.add('visible'), i * 120);
+        observer.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.12 });
+  reveals.forEach(el => observer.observe(el));
+
+  // Don amount selector
+  function selectAmount(btn, val) {
+    document.querySelectorAll('.don-amount').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    const input = document.getElementById('don-amount-input');
+    if (val) { input.value = val; }
+    else { input.value = ''; input.focus(); }
+  }
+
+  function submitDon() {
+    const name = document.getElementById('don-name').value;
+    const amount = document.getElementById('don-amount-input').value;
+    if (!name || !amount) { alert('Merci de remplir votre nom et le montant.'); return; }
+    alert(`Merci ${name} ! Votre don de ${amount}€ va changer des vies. 💛\n\nVous recevrez un reçu fiscal par email.`);
+  }
+
+  function submitContact(e) {
+    e.preventDefault();
+    alert('Message envoyé avec succès ! Notre équipe vous répondra dans les 48 heures. Merci pour votre intérêt.');
+    e.target.reset();
+  }
+
+  // Smooth nav highlight
+  window.addEventListener('scroll', () => {
+    const nav = document.querySelector('nav');
+    nav.style.boxShadow = window.scrollY > 60 ? '0 4px 24px rgba(0,0,0,.35)' : 'none';
+  });
+</script>
+</body>
+</html>
